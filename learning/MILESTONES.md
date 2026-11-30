@@ -9,7 +9,7 @@ The single educational anchor is Daniel Gottesman's *Stabilizer Codes and Quantu
 | Background and preliminaries | [M01](#m01-encoded-state-and-data-qubits)–[M07](#m07-distance-and-equivalent-corrections) | Code spaces, periodic checks, faults and recovery |
 | Background and preliminaries | [M08](#m08-a-product-check-as-a-parity-row)–[M12](#m12-the-reporting-problem) | Parity measurements, detection capacity and the reporting contract |
 | Narrative and innovation | [M13](#m13-disjoint-endpoint-witnesses)–[M17](#m17-reading-the-fixed-schedule-frontier) | Matching and packing establish the fixed-schedule cost |
-| Narrative and innovation | [M18](#m18-a-color-screen-for-one-fault)–[M22](#m22-the-two-fault-change-in-scaling) | The change in adaptive behavior between one and two allowed faults |
+| Narrative and innovation | [M18](#m18-a-color-screen-for-one-fault)–[M22](#m22-the-two-fault-change-in-scaling) | Exact adaptive threshold and the randomized confidence law |
 | Narrative and innovation | [M23](#m23-weight-limits-individual-reports)–[M26](#m26-adversarial-corruption-of-report-bits) | Weight costs and resilience to flipped reports |
 | Narrative and innovation | [M27](#m27-readout-through-local-circuit-light-cones)–[M30](#m30-the-complete-resource-picture) | Native circuits, the output distinction and the full resource picture |
 
@@ -265,21 +265,21 @@ The single educational anchor is Daniel Gottesman's *Stabilizer Codes and Quantu
 
 **Prerequisites.** [M08](#m08-a-product-check-as-a-parity-row), [M13](#m13-disjoint-endpoint-witnesses), [M14](#m14-geometric-packing-of-regions), [M20](#m20-the-one-fault-adaptive-optimum).
 
-**Conceptual connection.** A deterministic adaptive strategy still has a fixed public branch. Binary linearity lets a pair of faults hide along that branch.
+**Conceptual connection.** A deterministic strategy still has a fixed zero-fault branch. With randomized rows, fix the coins first and count how often pairs of witnesses collide. Comparing success on the zero fault and the pair difference turns that collision probability into a confidence cost. [Confidence converse](../science/randomized-readout.md#confidence-costs-in-every-box)
 
 **Source pointers.** [Fixed and adaptive readout](../science/readout-complexity.md).
 
 ### M22 The two-fault change in scaling
 
-**Central question.** Why does exact adaptivity lose its asymptotic saving once two faults are allowed?
+**Central question.** Why does exact adaptivity lose its saving at two possible faults, and how does a permitted failure probability restore it?
 
-**Understanding target.** Apply the no-error-path argument to the family with at most half the full fault budget. Explain why the packed counting bound then has the same scaling as for the fixed schedule.
+**Understanding target.** Apply the no-error-path argument to witnesses with half the fault budget. Then calculate how many random parity masks suffice to reject a fixed wrong candidate, and explain why the same masks can be reused across all sparse-code radii.
 
 **Prerequisites.** [M15](#m15-the-local-counting-lower-bound), [M17](#m17-reading-the-fixed-schedule-frontier), [M20](#m20-the-one-fault-adaptive-optimum), [M21](#m21-freezing-the-no-error-path).
 
-**Conceptual connection.** One-fault selectivity depends on a structural promise. Allowing two faults creates a collision witness against every deterministic exact query tree with too few reports.
+**Conceptual connection.** A collision witness defeats a short exact deterministic tree. Private masks spread the collisions over coin choices. Joint recovery across all occupied tiles sets the confidence needed in each screen.
 
-**Source pointers.** [Fixed and adaptive readout](../science/readout-complexity.md).
+**Source pointers.** [Fixed and adaptive readout](../science/readout-complexity.md), [Randomized construction and converse](../science/randomized-readout.md).
 
 ### M23 Weight limits individual reports
 
@@ -369,10 +369,10 @@ The single educational anchor is Daniel Gottesman's *Stabilizer Codes and Quantu
 
 **Central question.** Which conclusion applies to a given hardware or decoding interface?
 
-**Understanding target.** Connect fault budget, periodic geometry, report diameter, Pauli support, adaptivity, physical routing, and the requested output. Identify the assumptions behind each optimal rate.
+**Understanding target.** Connect fault budget, periodic geometry, report diameter, Pauli support, adaptivity, success probability, physical routing, and the requested output. Identify the assumptions behind each optimal rate.
 
 **Prerequisites.** [M12](#m12-the-reporting-problem), [M17](#m17-reading-the-fixed-schedule-frontier), [M22](#m22-the-two-fault-change-in-scaling), [M25](#m25-the-aggregate-support-cost), [M26](#m26-adversarial-corruption-of-report-bits), [M27](#m27-readout-through-local-circuit-light-cones), [M28](#m28-compiling-the-readout-locally), [M29](#m29-an-exact-physical-correction-with-no-report).
 
-**Conceptual connection.** Use the fixed-schedule, adaptive, support-aware and circuit results as matched answers to their respective resource questions, and recognize the separate scope of finite checks.
+**Conceptual connection.** Use the fixed-schedule, exact and randomized adaptive, support-aware and circuit results as matched answers to their respective resource questions, and recognize the separate scope of finite checks.
 
-**Source pointers.** [Scientific overview](../science/README.md), [Fixed and adaptive readout](../science/readout-complexity.md), [Weight bounds](../science/weight.md), [Circuit proof and accounting](../science/circuits.md), [Finite verification](../verification/README.md).
+**Source pointers.** [Scientific overview](../science/README.md), [Fixed and adaptive readout](../science/readout-complexity.md), [Randomized readout](../science/randomized-readout.md), [Weight bounds](../science/weight.md), [Circuit proof and accounting](../science/circuits.md), [Finite verification](../verification/README.md).

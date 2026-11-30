@@ -27,6 +27,8 @@ Measure $`A_0A_2`$ and $`A_1A_3`$ first. Both signs are positive with no error. 
 
 For two faults, choose opposite edges of the square. All four vertex checks flip and both group products return to positive. This example exposes a collision in the presence test. The full two-fault converse uses any deterministic adaptive strategy and freezes its list of queries on the zero-error branch. Two candidates with different full syndromes can agree on this list. Linearity then gives a fault with a nonzero full syndrome and a zero signature. [Fixed and adaptive readout](../science/readout-complexity.md)
 
+For a randomized screen, choose a uniform subset of the four checks. If the tile has any defects, toggling the inclusion of one defect pairs each even-parity subset with an odd-parity one. A fixed wrong candidate therefore matches one stored random parity with probability one half. The extraction first collects these screening parities, then compares candidate syndromes from deterministic codes with them. The codes can be expanded until the true syndrome is within their sparse decoding radius. [Randomized readout and confidence](../science/randomized-readout.md)
+
 ## Connect the foundations to the bounds
 
 The stabilizer formalism supplies the signs and their binary algebra. The project uses lattice geography to show how many independent regions a bounded-diameter report must distinguish. Matching edges give a family of physical errors with independently visible endpoints. Sparse parity matrices attain the readout order tile by tile. Entropy then accounts for a separate cost when report operators must also remain light.

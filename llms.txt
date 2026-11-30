@@ -1,10 +1,11 @@
 # Quantum Local Syndrome Compression
 
-> Exact reporting of the original toric-code syndrome under sparse Pauli data errors, with bounded-range stabilizer products or finite-depth pointer circuits.
+> Exact and randomized reporting of the original toric-code syndrome under sparse Pauli data errors, with bounded-range stabilizer products and separate finite-depth pointer bounds.
 
 - [Overview](README.md): results, operational construction, and scope.
 - [Model](science/model.md): toric code, sparse errors, explicit syndrome and frame outputs, and charged resources.
 - [Exact readout laws](science/readout-complexity.md): packing, tiled coding, adaptive threshold, and terminal report flips.
+- [Randomized readout](science/randomized-readout.md): one-sided screening, increasing-radius decoding, and bounds at fixed confidence.
 - [Weight tradeoff](science/weight.md): measured Pauli weight and its relationship to local readout.
 - [Native circuits](science/circuits.md): Clifford implementation, causal cone converse, and coherent physical recovery.
 - [Fault timing](science/fault-timing.md): why an arbitrary extraction data fault makes an exact original-syndrome guarantee impossible.

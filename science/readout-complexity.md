@@ -20,6 +20,8 @@ m_{\mathrm{ad}}=
 
 The standard syndrome determines a valid Pauli correction. Two errors of weight at most $`t`$ with equal syndrome differ by an element of the Pauli centralizer of weight at most $`2t\lt L`$. The distance $`L`$ forces this element to act as a stabilizer, up to phase. Conversely, distinct syndromes need distinct correction instructions when the protocol reports a Pauli frame for the original data. A common Pauli correction would change both syndromes by the same vector and could not return both to the zero syndrome.
 
+The adaptive count here requires exact deterministic readout. [Randomized readout](randomized-readout.md) gives a separate optimal law at a specified failure probability.
+
 ## Packed-box witnesses
 
 Set $`a=\max\{1,\lfloor R/8\rfloor\}`$ and $`q=\max\{1,\lfloor L/(4R)\rfloor\}`$. At each of the $`q^2`$ origins $`(4Ri,4Rj)`$, use the $`a^2`$ horizontal edges connecting $`(2u,v)`$ to $`(2u+1,v)`$ relative to that origin, with $`0\le u,v\lt a`$. The edges inside each box share no vertices. Distinct boxes have pairwise distance greater than $`R`$ between their selected edges, including across the periodic seams. There are $`K=q^2=\Theta(B)`$ boxes, each with $`n=a^2=\Theta(R^2)`$ selected edges.
