@@ -4,7 +4,7 @@ The [exact deterministic theorem](readout-complexity.md) requires two possible f
 
 ## Model and result
 
-Use the same $`L\times L`$ torus, $`4\le R\le L`$, $`2\le t<L/2`$ and full-syndrome output as in the [model](model.md). The Pauli fault is fixed before the extractor's private random choices. For every fixed allowed fault the full reported syndrome must be correct with probability at least $`1-\delta`$, where $`0<\delta\le 1/3`$. The budget is the number of one-bit stabilizer-product measurements on the longest branch over all allowed inputs and all random choices. A measurement has physical support diameter at most $`R`$.
+Use the same $`L\times L`$ torus, $`4\le R\le L`$, $`2\le t\lt L/2`$ and full-syndrome output as in the [model](model.md). The Pauli fault is fixed before the extractor's private random choices. For every fixed allowed fault the full reported syndrome must be correct with probability at least $`1-\delta`$, where $`0<\delta\le 1/3`$. The budget is the number of one-bit stabilizer-product measurements on the longest branch over all allowed inputs and all random choices. A measurement has physical support diameter at most $`R`$.
 
 Set $`B=(L/R)^2`$, $`s=\min(t,R^2)`$ and $`D=s\log_2(1+R^2/s)`$. The optimal randomized adaptive budget is
 
@@ -89,7 +89,7 @@ These bounds hold for each fixed choice of coins. On the other hand, the promise
 
 ### Count the possible syndromes and combine
 
-A matching in the entire torus contains $`L\lfloor L/2\rfloor`$ disjoint horizontal edges. Choose a uniform set of exactly $`t`$ of these edges and place a $`Z`$ on each. The syndromes are distinct and the logarithm of their number is $`\Omega(t\log_2 L)`$ for $`t<L/2`$. For each fixed choice of coins, a depth-$`M`$ binary tree can succeed on at most $`2^M`$ distinct syndromes. Averaging over coins and over these admissible inputs gives $`M=\Omega(t\log_2 L)`$.
+A matching in the entire torus contains $`L\lfloor L/2\rfloor`$ disjoint horizontal edges. Choose a uniform set of exactly $`t`$ of these edges and place a $`Z`$ on each. The syndromes are distinct and the logarithm of their number is $`\Omega(t\log_2 L)`$ for $`t\lt L/2`$. For each fixed choice of coins, a depth-$`M`$ binary tree can succeed on at most $`2^M`$ distinct syndromes. Averaging over coins and over these admissible inputs gives $`M=\Omega(t\log_2 L)`$.
 
 When $`t>K`$, this counting bound already covers the omitted $`B\min\{\log_2 t,D\}`$ term. For all parameter values, combine the three lower bounds and use
 
