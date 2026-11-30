@@ -4,6 +4,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from itertools import combinations, product
+from random import Random
 
 
 def xor_all(values):
@@ -268,6 +269,139 @@ def check_compressed_block():
     return len(syndromes), distance, len(noisy_decode)
 
 
+def moment_banks(width):
+    """Nested Vandermonde parity rows for a finite tile over GF(16)."""
+    assert 1 <= width <= 15
+    powers = [1] * width
+    rows = []
+    for _ in range(2 * width):
+        rows.extend(
+            sum(1 << site for site, value in enumerate(powers) if value & (1 << bit))
+            for bit in range(4)
+        )
+        powers = [gf16_multiply(value, label) for label, value in enumerate(powers, 1)]
+
+    banks = []
+    radius = 1
+    previous = 0
+    while True:
+        count = 8 * radius
+        candidates = tuple(sparse_masks(width, radius))
+        decoder = {measured_word(rows[:count], candidate): candidate for candidate in candidates}
+        assert len(decoder) == len(candidates)
+        banks.append((tuple(rows[previous:count]), decoder))
+        if radius == width:
+            return tuple(banks)
+        previous = count
+        radius = min(2 * radius, width)
+
+
+def read_fingerprinted_tile(measure, fingerprints, banks):
+    screening_word = sum(measure(row) << index for index, row in enumerate(fingerprints))
+    if not screening_word:
+        return 0, len(fingerprints)
+
+    read_count = 0
+    word = 0
+    for rows, decoder in banks:
+        word |= sum(measure(row) << index for index, row in enumerate(rows)) << read_count
+        read_count += len(rows)
+        candidate = decoder.get(word)
+        if candidate is not None and measured_word(fingerprints, candidate) == screening_word:
+            return candidate, len(fingerprints) + read_count
+    raise AssertionError("the final code radius must contain the true syndrome")
+
+
+def check_fingerprints():
+    masks_checked = 0
+    for width in range(1, 9):
+        banks = moment_banks(width)
+        fingerprints = tuple(1 << site for site in range(width))
+        for syndrome in range(1, 1 << width):
+            detected = sum(sign_bit(row, syndrome) for row in range(1 << width))
+            assert detected == 1 << (width - 1)
+            masks_checked += 1 << width
+            result, reads = read_fingerprinted_tile(
+                lambda row: sign_bit(row, syndrome), fingerprints, banks,
+            )
+            assert result == syndrome
+            assert reads <= len(fingerprints) + 16 * syndrome.bit_count()
+
+    # The first two GF(16) moments of labels 1, 2 and 4 match the singleton 7.
+    banks = moment_banks(7)
+    truth = (1 << 0) | (1 << 1) | (1 << 3)
+    wrong = 1 << 6
+
+    def measure(row):
+        return sign_bit(row, truth)
+
+    assert read_fingerprinted_tile(measure, ((1 << 0) | wrong,), banks)[0] == wrong
+    assert read_fingerprinted_tile(measure, (1 << 0,), banks)[0] == truth
+    return masks_checked
+
+
+def check_randomized_toric():
+    """Run all two-fault patterns through actual small-torus Pauli products."""
+    toric = ToricChecks(5)
+    groups = tuple(tile_groups(toric, dict.fromkeys(range(toric.size), 0), 2))
+    widths = {width: moment_banks(width) for width in {len(sites) for sites in groups}}
+    random = Random(726481)
+    attempts = 9
+    range_limit = 4
+    # Edge centers use doubled lattice coordinates.
+    period = 2 * toric.side
+    centers = tuple(
+        (2 * x + (axis == 0), 2 * y + (axis == 1))
+        for axis, y, x in product(range(2), range(toric.side), range(toric.side))
+    )
+
+    def distance(left, right):
+        return sum(min(abs(x - y), period - abs(x - y)) for x, y in zip(left, right))
+
+    compiled = []
+    for checks in (toric.stars, toric.plaquettes):
+        sector = []
+        for sites in groups:
+            support = tuple(checks[site] for site in sites)
+            products = tuple(
+                xor_all(check for index, check in enumerate(support) if row & (1 << index))
+                for row in range(1 << len(sites))
+            )
+            for pauli_product in products:
+                points = [point for edge, point in enumerate(centers) if pauli_product & (1 << edge)]
+                assert all(distance(a, b) <= 2 * range_limit for a, b in combinations(points, 2))
+            fingerprints = tuple(random.getrandbits(len(sites)) for _ in range(attempts))
+            sector.append((support, products, fingerprints, widths[len(sites)]))
+        compiled.append(sector)
+
+    cases = misses = longest = 0
+    for weight in range(3):
+        for edge_indices in combinations(range(2 * toric.size), weight):
+            edges = tuple(1 << index for index in edge_indices)
+            for paulis in product((1, 2, 3), repeat=weight):
+                fault_supports = tuple(
+                    xor_all(edge for edge, pauli in zip(edges, paulis) if pauli & flag)
+                    for flag in (1, 2)
+                )
+                reads = defects = 0
+                correct = True
+                for sector, error in zip(compiled, fault_supports):
+                    for checks, products, fingerprints, banks in sector:
+                        expected = measured_word(checks, error)
+                        actual, count = read_fingerprinted_tile(
+                            lambda row: sign_bit(products[row], error), fingerprints, banks,
+                        )
+                        defects += expected.bit_count()
+                        reads += count
+                        correct &= (expected == actual)
+                assert defects <= 4 * weight
+                assert reads <= len(compiled) * len(groups) * attempts + 16 * defects
+                cases += 1
+                misses += not correct
+                longest = max(longest, reads)
+    return cases, misses, longest
+
+
 def main():
     print(f"CSS and two-stage readout: {check_single_faults():,} single-Pauli cases passed.")
     matrices, collisions = check_zero_branch()
@@ -275,6 +409,10 @@ def main():
     syndromes, distance, transcripts = check_compressed_block()
     print(f"Compressed block: {syndromes} syndromes in 8 bits; 12-bit terminal distance {distance}; "
           f"{transcripts:,} distinct transcripts with at most one flipped bit.")
+    print(f"Random fingerprints: {check_fingerprints():,} mask/syndrome pairs checked.")
+    cases, misses, longest = check_randomized_toric()
+    print(f"Randomized torus: {cases:,} input faults with a fixed seed; {misses:,} misses; "
+          f"at most {longest} queries.")
 
 
 if __name__ == "__main__":
