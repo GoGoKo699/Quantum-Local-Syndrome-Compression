@@ -94,7 +94,7 @@ Compare zero input to a single representative witness-edge error in box $`i`$. A
 d_p=D_{\mathrm{KL}}(\mathrm{Bern}(p)\Vert\mathrm{Bern}(1-p)).
 ```
 
-The chain rule bounds full-transcript divergence from zero input to this alternative by $`d_p\mathbb E_0m_i`$. The event “output the zero syndrome” has probability at least $`1-\delta`$ on zero input and at most $`\delta`$ on the alternative. Data processing gives divergence at least $`\operatorname{kl}(1-\delta,\delta)=\Omega(\ln(1/\delta))`$. Summing proves $`M=\Omega_p(B\ln(1/\delta))`$.
+The chain rule bounds full-transcript divergence from zero input to this alternative by $`d_p\mathbb E_0m_i`$. The event “output the zero syndrome” has probability at least $`1-\delta`$ on zero input and at most $`\delta`$ on the alternative. Data processing gives divergence at least $`\mathrm{kl}(1-\delta,\delta)=\Omega(\ln(1/\delta))`$. Summing proves $`M=\Omega_p(B\ln(1/\delta))`$.
 
 ## Joint sparsity converse for arbitrary adaptivity
 
