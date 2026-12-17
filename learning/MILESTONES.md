@@ -321,13 +321,13 @@ The single educational anchor is Daniel Gottesman's *Stabilizer Codes and Quantu
 
 **Central question.** What changes if a limited number of reports are flipped?
 
-**Understanding target.** Relate correct decoding of report strings to Hamming separation. Explain the need for redundant information in each possible witness region and the role of repeated presence tests in the one-fault adaptive route.
+**Understanding target.** Relate exact decoding of adversarially corrupted report strings to Hamming separation. For independent flips, evaluate the null versus occupied tile Bernoulli laws, compare asymmetric sequential boundaries and identify the separate nested parity-code/validation-bank costs. Bound the probability of exceeding a hard screen cap, rather than treating expected length as a worst-case budget.
 
 **Prerequisites.** [M10](#m10-sparse-records-and-binary-distance), [M14](#m14-geometric-packing-of-regions), [M19](#m19-querying-the-remaining-coordinates), [M21](#m21-freezing-the-no-error-path).
 
-**Conceptual connection.** Protection of reported bits has its own guarantee when extraction gates and the input Pauli fault remain fixed. It leaves a separate question about faults generated during extraction.
+**Conceptual connection.** A fixed schedule pays a noisy localization cost through KL and Fano; adaptivity instead incurs joint sparse-support and confidence costs from posterior factorization and transcript KL. The independent noisy and adversarial laws both assume ideal extraction gates and fixed incoming data errors. They leave a separate question about faults generated during extraction.
 
-**Source pointers.** [Adversarial flips of terminal reports](../science/readout-complexity.md#adversarial-flips-of-terminal-reports).
+**Source pointers.** [Adversarial flips of terminal reports](../science/readout-complexity.md#adversarial-flips-of-terminal-reports), [Independent noisy-report frontier](../science/noisy-readout.md).
 
 ### M27 Readout through local circuit light cones
 
@@ -369,10 +369,10 @@ The single educational anchor is Daniel Gottesman's *Stabilizer Codes and Quantu
 
 **Central question.** Which conclusion applies to a given hardware or decoding interface?
 
-**Understanding target.** Connect fault budget, periodic geometry, report diameter, Pauli support, adaptivity, success probability, physical routing, and the requested output. Identify the assumptions behind each optimal rate.
+**Understanding target.** Connect fault budget, periodic geometry, report diameter, Pauli support, adaptivity, success probability, independent report noise, physical routing, and the requested output. Explain why at fixed range the independent-noise fixed reader pays an extra logarithmic cost which the adaptive reader avoids, and identify the assumptions behind each optimal rate.
 
 **Prerequisites.** [M12](#m12-the-reporting-problem), [M17](#m17-reading-the-fixed-schedule-frontier), [M22](#m22-the-two-fault-change-in-scaling), [M25](#m25-the-aggregate-support-cost), [M26](#m26-adversarial-corruption-of-report-bits), [M27](#m27-readout-through-local-circuit-light-cones), [M28](#m28-compiling-the-readout-locally), [M29](#m29-an-exact-physical-correction-with-no-report).
 
 **Conceptual connection.** Use the fixed-schedule, exact and randomized adaptive, support-aware and circuit results as matched answers to their respective resource questions, and recognize the separate scope of finite checks.
 
-**Source pointers.** [Scientific overview](../science/README.md), [Fixed and adaptive readout](../science/readout-complexity.md), [Randomized readout](../science/randomized-readout.md), [Weight bounds](../science/weight.md), [Circuit proof and accounting](../science/circuits.md), [Finite verification](../verification/README.md).
+**Source pointers.** [Scientific overview](../science/README.md), [Fixed and adaptive readout](../science/readout-complexity.md), [Randomized readout](../science/randomized-readout.md), [Independent noisy readout](../science/noisy-readout.md), [Weight bounds](../science/weight.md), [Circuit proof and accounting](../science/circuits.md), [Finite verification](../verification/README.md).
