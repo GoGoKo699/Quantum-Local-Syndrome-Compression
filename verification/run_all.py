@@ -417,3 +417,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import verify_noisy_readout
+    verify_noisy_readout.main()

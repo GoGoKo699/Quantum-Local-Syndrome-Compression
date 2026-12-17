@@ -29,6 +29,14 @@ For two faults, choose opposite edges of the square. All four vertex checks flip
 
 For a randomized screen, choose a uniform subset of the four checks. If the tile has any defects, toggling the inclusion of one defect pairs each even-parity subset with an odd-parity one. A fixed wrong candidate therefore matches one stored random parity with probability one half. The extraction first collects these screening parities, then compares candidate syndromes from deterministic codes with them. The codes can be expanded until the true syndrome is within their sparse decoding radius. [Randomized readout and confidence](../science/randomized-readout.md)
 
+## When the report itself is noisy
+
+The ideal stabilizer algebra still yields a parity bit. The independent detector model flips that bit with probability $`p`$. Ignore the value of a fresh uniform mask: on a zero tile the report has mean $`p`$, whereas on any fixed nonzero tile it is fair. For the four-check example, this remains true even when opposite-edge errors cancel the deterministic color screen.
+
+Keep a running log-likelihood ratio between those two Bernoulli laws. A quiet tile is rejected at a lower boundary, while a suspected occupied tile must cross a higher boundary to avoid accumulating false positives over the whole lattice. Reuse geometrically growing prefixes of random parity codes to find a candidate syndrome and compare it against an independently measured validation bank. The bank is separate from candidate generation so every hypothetical candidate has the claimed validation error; the global budget charges every report and counts the rare capped failure.
+
+Stabilizer algebra and Hamming distance come from Gottesman's thesis; the subsequent sequential-hypothesis and likelihood bounds are separately credited to [Malloy and Nowak and the coding antecedents](../references/RELATED_WORK.md#independent-report-noise-and-sequential-screening). Compare the fixed-schedule KL identification bound with the adaptive posterior-product bound and see why the noise costs order $`\log L`$ per region for a fixed schedule at fixed range, but only a constant per region for fixed fault budget with adaptive screening. [Full proof](../science/noisy-readout.md).
+
 ## Connect the foundations to the bounds
 
 The stabilizer formalism supplies the signs and their binary algebra. The project uses lattice geography to show how many independent regions a bounded-diameter report must distinguish. Matching edges give a family of physical errors with independently visible endpoints. Sparse parity matrices attain the readout order tile by tile. Entropy then accounts for a separate cost when report operators must also remain light.
