@@ -13,3 +13,9 @@
 - [Related work](references/RELATED_WORK.md): inherited compression, adaptation, coding and circuit ingredients.
 - [Learning map](learning/MILESTONES.md) and [Gottesman bridge](learning/GOTTESMAN_BRIDGE.md): self-directed study.
 - [Verification](verification/README.md): standard-library finite checks and their scope.
+
+## What detector flips cost under a check-weight cap
+
+[Result, assumptions and limitations](science/noisy-weight.md) · [Worked question](learning/GOTTESMAN_BRIDGE.md) · [Finite check](verification/check_noisy_weight.py)
+
+Select all six checks of a small tile and flip two syndrome bits. Why can a product containing every selected check be blind to this change? Recompute the detection probability with a fair submask.

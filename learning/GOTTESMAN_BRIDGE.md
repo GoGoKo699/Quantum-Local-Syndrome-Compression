@@ -23,7 +23,7 @@ A binary row $`a`$ specifies the observable $`P_a=\prod_j M_j^{a_j}`$. Its sign 
 
 Take four vertex checks $`A_0,A_1,A_2,A_3`$ around a square inside one tile. Give vertices numbered zero and two one color, and vertices numbered one and three a second color. For this example assume either no error or one $`Z`$ on an edge of this square. Such an error flips both endpoint checks.
 
-Measure $`A_0A_2`$ and $`A_1A_3`$ first. Both signs are positive with no error. Both are negative for any of the four allowed faulty edges, so each color group contains one defect. Now measure $`A_2`$ and $`A_3`$. If $`A_2`$ is positive and $`A_3`$ is negative, the faulty edge joins vertices zero and three. The four measurements recover the four individual syndrome bits in that branch. This small tile shows how a presence report licenses coordinate queries. In a larger tile those queries use binary labels to identify a defect among many positions.
+Measure $`A_{0}\,A_{2}`$ and $`A_{1}\,A_{3}`$ first. Both signs are positive with no error. Both are negative for any of the four allowed faulty edges, so each color group contains one defect. Now measure $`A_2`$ and $`A_3`$. If $`A_2`$ is positive and $`A_3`$ is negative, the faulty edge joins vertices zero and three. The four measurements recover the four individual syndrome bits in that branch. This small tile shows how a presence report licenses coordinate queries. In a larger tile those queries use binary labels to identify a defect among many positions.
 
 For two faults, choose opposite edges of the square. All four vertex checks flip and both group products return to positive. This example exposes a collision in the presence test. The full two-fault converse uses any deterministic adaptive strategy and freezes its list of queries on the zero-error branch. Two candidates with different full syndromes can agree on this list. Linearity then gives a fault with a nonzero full syndrome and a zero signature. [Fixed and adaptive readout](../science/readout-complexity.md)
 
@@ -42,3 +42,9 @@ Stabilizer algebra and Hamming distance come from Gottesman's thesis; the subseq
 The stabilizer formalism supplies the signs and their binary algebra. The project uses lattice geography to show how many independent regions a bounded-diameter report must distinguish. Matching edges give a family of physical errors with independently visible endpoints. Sparse parity matrices attain the readout order tile by tile. Entropy then accounts for a separate cost when report operators must also remain light.
 
 The task asks for the syndrome of the state as the extractor received it. A circuit that repairs the state coherently and discards its work registers can succeed at physical recovery with no classical report in the one-fault model. Keep fixed-query counts, adaptive counts, native circuit depth and measurement noise separate. Continue with the [30-milestone map](MILESTONES.md) or the [proof routes](../science/README.md).
+
+## What detector flips cost under a check-weight cap
+
+Select all six checks of a small tile and flip two syndrome bits. Why can a product containing every selected check be blind to this change? Recompute the detection probability with a fair submask.
+
+[Work through the argument](../science/noisy-weight.md) · [Check a finite case](../verification/check_noisy_weight.py)

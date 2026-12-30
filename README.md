@@ -28,6 +28,10 @@ The [exact proof](science/readout-complexity.md) packs separated boxes of indepe
 
 The [support tradeoff](science/weight.md) gives the optimum under a per-product Pauli weight cap. With no cap, attaining the fixed-schedule readout order takes aggregate measured weight $`\Theta(L^2\log_2(1+R^2/s))`$. The count and support weight price different operations. The [circuit results](science/circuits.md) also bound final pointer readouts after fixed bounded-depth local processing.
 
+## What detector flips cost under a check-weight cap
+
+With fixed schedules and independent flips, the optimal measurement count and the optimal total number of data touches are attainable together. A constant weight cap now costs order $`L^2\log L`$ reports at fixed confidence. [Proof and example](science/noisy-weight.md)
+
 ## Run the extraction
 
 1. **Choose the products.** Partition the star and plaquette lattices into tiles of diameter on the order of $`R`$, including check edges. Choose binary parity rows that separate all tile syndromes with at most $`2t`$ defects. For the adaptive one-fault schedule, screen each tile by check color, then read the coordinates only in flagged groups. For randomized readout, take uniform parity masks in each tile instead. Decode a detected tile at increasing sparsities and compare each candidate with the original masks.
